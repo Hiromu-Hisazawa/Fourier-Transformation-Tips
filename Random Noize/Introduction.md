@@ -5,7 +5,7 @@
 
 ## はじめに
 
-フーリエ変換でもフーリエ変換を扱うことがある．当研究室ではランダムノイズを含む組織組成場に対してフーリエ変換を経由し，その弾性ひずみエネルギーを求めることがあり，その際にランダムノイズのフーリエ変換をすることがあった．具体的には二次元空間の時間変化を扱い，その空間における物質の組成を$c(\mathbf{r}, t)$としたとき，その初期値は以下のように与える．
+フーリエ変換でもランダムノイズを扱うことがある．当研究室ではランダムノイズを含む組織組成場に対してフーリエ変換を経由し，その弾性ひずみエネルギーを求めることがあり，その際にランダムノイズのフーリエ変換をすることがあった．具体的には二次元空間の時間変化を扱い，その空間における物質の組成を$c(\mathbf{r}, t)$としたとき，その初期値は以下のように与える．
 $$
 c(\mathbf{r}, 0) = c_{0} + c_{\textrm{MAX}} \cdot \mathrm{Rm}(\mathbf{r}) \\
 $$
@@ -58,9 +58,11 @@ n_width = 1
 ND = 32
 c = mean + n_width * (2.0 * np.random.rand(ND, ND) - 1.0)
 ```
+
 ![whitenoize_sample01](whitenoize_sample01.png)
 
 このノイズの自己相関を確認してみよう．定義に従うと以下のように計算できる．
+
 ```Python
 def acf(cc):
     c_mean = np.mean(cc)
@@ -72,6 +74,7 @@ def acf(cc):
                   * (cc -c_mean * np.ones(cc.shape)) 
     return array / array.size / c_STD / c_STD
 ```
+
 ![whitenoize_sample02](whitenoize_sample02.png)
 
 import statsmodels.api as sm
@@ -87,3 +90,4 @@ plt.show()
 
 ## 実際のフーリエ変換
 
+では実際にランダムノイズをフーリエ変換してみよう．
